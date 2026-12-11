@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Citra Adella</title>
+<meta name="description" content="Website spesial untuk kak Citra Adella dari M. Alvin Pradipta">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1f1328;--plum:#33204a;--matcha:#a9c48a;--blush:#f4c6cd;--cream:#fbf2ec;--gold:#e8c38a;
+--serif:'Fraunces',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--cream);font-family:var(--sans);line-height:1.75;overflow-x:hidden}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:96px 24px;position:relative}
+.wrap{max-width:620px;width:100%}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.15}
+h2{font-size:clamp(2rem,7vw,3.2rem);margin-bottom:28px;font-style:italic}
+p{font-size:1.08rem;max-width:60ch}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--matcha),var(--blush));z-index:20}
+#petals{position:fixed;inset:0;pointer-events:none;z-index:1}
+section,footer{position:relative;z-index:2}
+
+/* hero */
+#hero{text-align:center;background:radial-gradient(ellipse at 50% 30%,var(--plum),var(--night) 70%)}
+#hero .for{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--matcha);opacity:0;animation:rise 1.2s .3s forwards}
+#hero h1{font-size:clamp(3.4rem,17vw,8rem);letter-spacing:-.02em;margin:8px 0 18px}
+#hero h1 span{display:inline-block;opacity:0;transform:translateY(60px) rotate(6deg);animation:letter .9s cubic-bezier(.2,.8,.2,1) forwards}
+#hero .sub{opacity:0;animation:rise 1.2s 2.2s forwards;color:var(--blush)}
+.scroll{position:absolute;bottom:32px;opacity:0;animation:rise 1s 3s forwards}
+.scroll i{display:block;width:2px;height:46px;margin:auto;background:linear-gradient(var(--blush),transparent);animation:drip 1.8s infinite}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes letter{to{opacity:1;transform:none}}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(46px);filter:blur(6px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease;transition-delay:var(--d,0s)}
+.rv.l{transform:translateX(-60px)}.rv.r{transform:translateX(60px)}.rv.z{transform:scale(.88)}
+.rv.in{opacity:1;transform:none;filter:none}
+
+/* tentang */
+.facts{display:grid;gap:18px}
+.fact{padding:22px 24px;border-radius:22px 22px 22px 4px;background:var(--plum)}
+.fact:nth-child(2){border-radius:22px 22px 4px 22px;background:#2b3a2f}
+.fact:nth-child(3){border-radius:4px 22px 22px 22px;background:#4a2a40}
+.fact b{font-family:var(--serif);font-size:1.25rem;font-weight:600;color:var(--gold)}
+#cd{font-family:var(--serif);font-size:1.7rem;color:var(--blush)}
+.matcha{display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-8px) rotate(-6deg)}}
+
+/* janji */
+#janji{background:linear-gradient(var(--night),var(--plum),var(--night))}
+blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(1.5rem,5.5vw,2.3rem);line-height:1.4;text-align:center;max-width:640px}
+blockquote em{color:var(--matcha)}
+
+/* chat */
+.chat{display:flex;flex-direction:column;gap:14px;margin:30px 0}
+.bub{align-self:flex-start;padding:12px 22px;border-radius:22px 22px 22px 4px;background:var(--matcha);color:#1e2a17;font-weight:600}
+.bub:nth-child(2){margin-left:28px}.bub:nth-child(3){margin-left:56px}
+.bub.pop{transform:scale(.3) translateY(30px);transform-origin:left bottom;filter:none}
+.bub.pop.in{transform:none;transition-timing-function:cubic-bezier(.3,1.6,.5,1)}
+.winner{font-family:var(--serif);font-size:1.5rem;color:var(--gold);text-align:center;margin-top:34px}
+.winner strong{display:block;font-size:clamp(2.4rem,11vw,4rem);font-style:italic;color:var(--blush);background:linear-gradient(90deg,var(--blush),var(--gold),var(--blush));background-size:200%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% 0}}
+
+/* galeri */
+.gal{display:grid;gap:34px;justify-items:center}
+.ph{margin:0;width:min(100%,420px);padding:12px 12px 16px;background:var(--cream);color:#3a2a44;border-radius:6px;box-shadow:0 24px 50px #0008;font-family:var(--serif);font-style:italic;text-align:center;position:relative}
+.ph:nth-child(odd){--rot:-2.5deg}.ph:nth-child(even){--rot:2.5deg}
+.ph.rv{transform:translateY(60px) rotate(0)}.ph.rv.in{transform:rotate(var(--rot))}
+.ph img{display:block;width:100%;height:auto;border-radius:3px}
+.ph figcaption{padding-top:10px}
+.ph.sec img{filter:blur(14px) brightness(.9);transition:filter 1.4s ease;cursor:pointer}
+.ph.sec.open img{filter:none}
+.hint{font-size:.85rem;opacity:.7;font-style:normal}
+
+/* senyum */
+#senyum p{font-size:1.2rem}
+.emo{font-size:2.2rem;display:inline-block;animation:float 2.6s ease-in-out infinite}
+footer{text-align:center;padding:80px 24px 110px;background:var(--night)}
+footer .from{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--blush)}
+footer small{display:block;margin-top:26px;opacity:.7;letter-spacing:.04em}
+footer .ig{color:var(--matcha);text-decoration:none}
+
+/* gerbang buka + musik */
+#gate{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px;background:radial-gradient(ellipse at 50% 40%,var(--plum),var(--night) 75%);transition:opacity 1.2s ease,visibility 1.2s}
+#gate.gone{opacity:0;visibility:hidden}
+#gate p{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--blush)}
+#gate button{font:600 1.05rem var(--sans);color:#1e2a17;background:var(--matcha);border:0;border-radius:40px;padding:14px 34px;cursor:pointer;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #a9c48a88}100%{box-shadow:0 0 0 22px #a9c48a00}}
+body:not(.open){overflow:hidden;height:100vh}
+body:not(.open) #hero *{animation-play-state:paused}
+#mus{position:fixed;right:16px;bottom:16px;z-index:30;width:46px;height:46px;border-radius:50%;border:0;background:var(--plum);color:var(--cream);font-size:1.2rem;cursor:pointer;box-shadow:0 6px 18px #0008;opacity:0;pointer-events:none;transition:opacity .8s}
+body.open #mus{opacity:1;pointer-events:auto}
+#mus.on{animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+a:focus-visible,.ph img:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,#hero *{opacity:1!important;transform:none!important;filter:none!important}.ph.rv{transform:rotate(var(--rot))!important}}
+</style>
+</head>
+<body>
+<div id="gate"><p>Ada yang spesial buat<br>kak Citra 🍵</p><button id="go">Buka 💌</button><small style="opacity:.6">nyalakan suara ya 🔊</small></div>
+<audio id="bgm" src="music/lagu.mp3" loop preload="auto"></audio>
+<button id="mus" aria-label="Putar atau jeda musik">🎵</button>
+<div id="bar"></div>
+<canvas id="petals" aria-hidden="true"></canvas>
+
+<section id="hero">
+  <p class="for">For</p>
+  <h1 aria-label="Citra Adella" id="title"></h1>
+  <p class="sub">ada yang pengen cerita sedikit tentangmu 🍵</p>
+  <div class="scroll" aria-hidden="true"><i></i></div>
+</section>
+
+<section id="tentang">
+  <div class="wrap">
+    <h2 class="rv">Tentangmu yang i know</h2>
+    <div class="facts">
+      <div class="fact rv l"><b>Ulang tahunmu</b><br>Kau ulang tahun 15 Mei kan?<br><span id="cd">…</span></div>
+      <div class="fact rv r" style="--d:.1s"><b>Makanan</b><br>Kau suko segalo makanan.</div>
+      <div class="fact rv l" style="--d:.1s"><b>Minuman</b><br>Tapi kalo minum, matcha lah yang paling kau suko <span class="matcha">🍵</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="janji">
+  <blockquote class="rv z">Aku usahakan yang kau suka bisa kugapai terus, <em>agar engkau bahagia</em> ketika kita bersama.</blockquote>
+</section>
+
+<section id="menang">
+  <div class="wrap">
+    <h2 class="rv">Percayalah, engkau telah menang</h2>
+    <p class="rv" style="--d:.1s">Jika kau sudah kuperlakukan selayaknya teman dekat, percayalah engkau telah menang. Ini kata-kata yang hanya kuungkapkan kepada sang pemenang:</p>
+    <div class="chat">
+      <div class="bub rv pop">tiati</div>
+      <div class="bub rv pop" style="--d:.35s">papay</div>
+      <div class="bub rv pop" style="--d:.7s">last chat</div>
+    </div>
+    <p class="winner rv z" style="--d:.2s">ialah u, kak<strong>CITRA 8.1</strong></p>
+  </div>
+</section>
+
+<section id="foto">
+  <div class="wrap">
+    <h2 class="rv">your photo is very beautiful</h2>
+    <p class="rv" style="--d:.1s;margin-bottom:40px">saved in my gallery.</p>
+    <div class="gal">
+      <figure class="ph rv"><img src="images/foto1.jpg" alt="Foto Citra" loading="lazy"><figcaption>satu</figcaption></figure>
+      <figure class="ph rv"><img src="images/foto2.jpg" alt="Foto Citra dengan filter kacamata" loading="lazy"><figcaption>dua</figcaption></figure>
+      <figure class="ph rv sec" id="secret"><img src="images/foto3.jpg" alt="Foto Citra, buram" tabindex="0" loading="lazy"><figcaption><span class="hint">tap fotonya buat ngilangin blur 🤫</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="senyum">
+  <div class="wrap">
+    <h2 class="rv">Soal senyummu</h2>
+    <p class="rv" style="--d:.1s">Dak tau ngapo, tiap dak sengajo teliat senyum manis kay, abis itu aku paling muko, kareno nak senyum disaat itu malu 🤏🤭</p>
+    <p class="rv" style="--d:.25s;margin-top:20px">Kalo aku berpaling muko dari kau bukan berarti sombong, tapi nak tesenge salting dulu 😁🗿</p>
+    <p class="rv z" style="--d:.4s;margin-top:30px;text-align:center"><span class="emo">😁</span> <span class="emo" style="animation-delay:.4s">🗿</span> <span class="emo" style="animation-delay:.8s">🤏</span></p>
+  </div>
+</section>
+
+<footer>
+  <p class="from rv">From adek Alvin 😁🗿🤏</p>
+  <small class="rv" style="--d:.2s">Special Website By M. Alvin Pradipta<br>special website to kak Citra<br><a class="ig" href="https://instagram.com/V1nzXIT">@V1nzXIT</a></small>
+</footer>
+
+<script>
+
+// musik otomatis setelah tombol buka
+const bgm=document.getElementById('bgm'),mus=document.getElementById('mus'),gate=document.getElementById('gate');
+bgm.volume=.7;
+document.getElementById('go').addEventListener('click',()=>{
+  bgm.play().then(()=>mus.classList.add('on')).catch(()=>{});
+  gate.classList.add('gone');document.body.classList.add('open');
+});
+mus.addEventListener('click',()=>{if(bgm.paused){bgm.play();mus.classList.add('on')}else{bgm.pause();mus.classList.remove('on')}});
+
+// judul huruf-per-huruf
+const t=document.getElementById('title');
+"Citra Adella".split('').forEach((c,i)=>{const s=document.createElement('span');s.textContent=c===' '?'\u00A0':c;s.style.animationDelay=(.6+i*.09)+'s';s.setAttribute('aria-hidden','true');t.appendChild(s)});
+
+// reveal saat di-scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.18});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// progress bar
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
+
+// hitung mundur ulang tahun 15 Mei
+(function(){const n=new Date();let b=new Date(n.getFullYear(),4,15);if(b<new Date(n.getFullYear(),n.getMonth(),n.getDate()))b=new Date(n.getFullYear()+1,4,15);
+const d=Math.round((b-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+document.getElementById('cd').textContent=d===0?'Selamat ulang tahun! 🎂':d+' hari lagi 🎂'})();
+
+// foto rahasia
+const sec=document.getElementById('secret'),im=sec.querySelector('img');
+const open=()=>{sec.classList.add('open');sec.querySelector('.hint').textContent='nah, kelihatan 😁'};
+im.addEventListener('click',open);im.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
+
+// kelopak melayang
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const c=document.getElementById('petals'),x=c.getContext('2d');let W,H;
+const fit=()=>{W=c.width=innerWidth;H=c.height=innerHeight};fit();addEventListener('resize',fit);
+const cols=['#f4c6cd','#a9c48a','#e8c38a'];
+const P=Array.from({length:26},()=>({x:Math.random()*W,y:Math.random()*H,r:4+Math.random()*6,v:.3+Math.random()*.7,s:Math.random()*6,c:cols[Math.random()*3|0]}));
+(function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v;p.s+=.02;p.x+=Math.sin(p.s)*.6;if(p.y>H+10){p.y=-10;p.x=Math.random()*W}
+x.globalAlpha=.35;x.fillStyle=p.c;x.beginPath();x.ellipse(p.x,p.y,p.r,p.r*.55,p.s,0,7);x.fill()});requestAnimationFrame(f)})()})();
+</script>
+</body>
+</html>
